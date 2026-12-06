@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
-    "clip-pal": "^0.1.5",
+    "clip-pal": "git+https://github.com/clipspace/clip-pal.git#13681bf",
     "next": "^16.3.4",
     "postgres": "^3.4.9",
     "react": "^19.3.0",

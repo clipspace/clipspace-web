@@ -13,6 +13,7 @@ export const PAL_LINES: readonly PalLine[] = [
   ["encrypted on your phone, unreadable everywhere else.", "curl"],
   ["no phone number, no real name, no problem.", "shake"],
   ["your keys stay in your pocket. that's the whole trick.", "spin"],
+  ["these are my glasses. i'm being serious now.", "glasses"],
   ["remember when software was on your side? same.", "nod"],
   ["we're not reinventing anything. just handing it back.", "shake"],
   ["you're the user here, not the product. novel, i know.", "heart"],

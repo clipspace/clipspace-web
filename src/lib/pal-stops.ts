@@ -32,6 +32,7 @@ export const STOPS: readonly PalStop[] = [
       ["come closer, i want to tell you something.", "lean"],
       ["found a ball. watch this.", "kick"],
       ["your keys. as in, literally yours. i can do the shape.", "key"],
+      ["glasses on. now i'm the serious one.", "glasses"],
       ["oh! a visitor. i wasn't ready. i'm ready now.", "exclaim"],
       ["thank you, thank you. no autographs, i'm made of wire.", "bow"],
     ],
