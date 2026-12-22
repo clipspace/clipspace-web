@@ -237,7 +237,7 @@ export default function Home() {
         <nav className="hidden items-center gap-6 text-sm text-muted md:flex lg:gap-8">
           <a href="#features" className="transition-colors hover:text-cream">Features</a>
           <a href="#why" className="transition-colors hover:text-cream">Why</a>
-          <a href="#opensource" className="transition-colors hover:text-cream">Open source</a>
+          <a href="#opensource" className="transition-colors hover:text-cream">Source</a>
           <a href="#builds" className="transition-colors hover:text-cream">Builds</a>
           <a href="#feedback" className="transition-colors hover:text-cream">Feedback</a>
           <a
@@ -284,7 +284,7 @@ export default function Home() {
               >
                 ppipac
               </a>
-              : free, open source, self-hosted, and encrypted at rest with a
+              : free, source-available, self-hosted, and encrypted at rest with a
               key derived from your password. End-to-end encryption between
               people is planned, not shipped.
             </p>
@@ -349,7 +349,7 @@ export default function Home() {
             server can read messages while the vault is unlocked; end-to-end
             encryption between people is planned, not shipped.
           </Feature>
-          <Feature icon="code" title="100% open source" say="every line is public. even the embarrassing ones." emote="unbend">
+          <Feature icon="code" title="Source-available" say="every line is public. even the embarrassing ones." emote="unbend">
             All of it: clients, server, crypto. You don&apos;t have to trust
             us. Read the code, or find someone who did.
           </Feature>
@@ -438,7 +438,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* open source */}
+      {/* source-available */}
       <section id="opensource" className="mx-auto content-col px-6 py-20">
         <div className="grid items-center gap-12 md:grid-cols-2">
           <div data-reveal>
@@ -456,8 +456,10 @@ export default function Home() {
               </a>
               , is developed in the open too: a Rust server, Next.js web app,
               iced desktop client, Android app, an early iOS client and bridges
-              for eight networks, all under AGPL-3.0. Read the code, open issues,
-              send patches, or fork it and make it yours.
+              for eight networks. It is source-available under FSL-1.1-Apache-2.0
+              (each release becomes Apache-2.0 two years later), except the
+              WhatsApp bridge under AGPL-3.0-or-later. Read the code, open issues,
+              send patches, or use it under the licence terms.
             </p>
             <a
               href="https://github.com/clipspace/ppipac"
@@ -554,7 +556,7 @@ export default function Home() {
           <div className="grid gap-12 md:grid-cols-[1.1fr_1fr] md:items-start">
             <div data-reveal>
               <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-brass">
-                ppipac open beta · AGPL-3.0
+                ppipac open beta · FSL-1.1-Apache-2.0
               </p>
               <h2 className="font-display mt-4 text-3xl font-bold md:text-4xl">
                 <span id="pal-builds-anchor">Get the beta.</span>
@@ -643,7 +645,8 @@ export default function Home() {
               <p>vault key derived from your</p>
               <p>password. e2ee is the goal.</p>
               <p className="mt-4 text-muted"># licence</p>
-              <p className="text-brass">AGPL-3.0-or-later</p>
+              <p className="text-brass">FSL-1.1-Apache-2.0</p>
+              <p>bridge: AGPL-3.0-or-later</p>
             </div>
           </div>
         </div>
@@ -812,7 +815,7 @@ export default function Home() {
         <div className="mx-auto flex content-col flex-col items-center gap-4 px-6 py-10 text-center">
           <Logo size={28} textClass="text-lg" />
           <p className="max-w-md text-sm text-muted">
-            Free. Open source. Encrypted. Yours.
+            Free. Source-available. Encrypted. Yours.
           </p>
           <p className="text-xs text-muted">
             © 2026 ClipSpace · made with 🖇️ and stubbornness

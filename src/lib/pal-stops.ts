@@ -108,11 +108,11 @@ export const STOPS: readonly PalStop[] = [
       ["you don't have to like us. just check our work.", "look"],
       ["issues are open. opinions welcome, patches better.", "wave"],
       ["clone it, run it, keep it. it's yours now too.", "heart"],
-      ["open source isn't a feature. it's the arrangement.", "nod"],
+      ["source-available isn't a feature. it's the arrangement.", "nod"],
       ["ta-da. i've been practising that one.", "spin"],
       ["give it a boot and it still works. sturdy, this.", "kick"],
       ["i'm on npm now, by the way. `npm i clip-pal`. i'm very portable.", "backflip"],
-      ["yes, even i am open source. every bend of me.", "unbend"],
+      ["yes, even i am source-available. every bend of me.", "unbend"],
     ],
   },
   {

@@ -18,7 +18,7 @@ export const structuredData = {
       url: SITE,
       logo: `${SITE}/icon.svg`,
       description:
-        "ClipSpace builds a free, open-source social network that belongs to the people on it. Its shipping beta, ppipac, encrypts data at rest with password-derived keys; end-to-end encryption is planned.",
+        "ClipSpace builds a free, source-available social network that belongs to the people on it. Its shipping beta, ppipac, encrypts data at rest with password-derived keys; end-to-end encryption is planned.",
       founder: {
         "@type": "Person",
         name: "Jáchym Šolta",
@@ -42,7 +42,7 @@ export const structuredData = {
       url: SITE,
       name: "ClipSpace",
       description:
-        "A free, open-source, self-hosted social network. The beta ships as ppipac: encrypted at rest, no ads, no tracking, no big tech.",
+        "A free, source-available, self-hosted social network. The beta ships as ppipac: encrypted at rest, no ads, no tracking, no big tech.",
       publisher: { "@id": `${SITE}/#organization` },
       inLanguage: "en",
     },
@@ -77,7 +77,7 @@ export const structuredData = {
         "No advertising",
         "No tracking or profiling",
         "No phone number or real name required",
-        "Open source",
+        "Source-available under FSL-1.1-Apache-2.0",
         "Self-hostable",
       ],
     },

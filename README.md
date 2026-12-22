@@ -2,7 +2,7 @@
 
 **Your space. Your people. Your keys.**
 
-Clipspace is a free, open-source, self-hosted social network that belongs to
+Clipspace is a free, source-available, self-hosted social network that belongs to
 the people on it. No ads, no tracking, no big tech — held together by a
 paperclip, not a corporation.
 
@@ -14,7 +14,7 @@ repo to follow the build.
 ## What clipspace stands for
 
 - **Encrypted at rest** — storage is encrypted with a key derived from your password; end-to-end encryption between people is the goal, not shipped
-- **100% open source** — clients, server, crypto; read the code, or find someone who did
+- **Source-available** — clients, server and this site are public under FSL-1.1-Apache-2.0 (Apache-2.0 two years after each release), except ppipac's WhatsApp bridge under AGPL-3.0-or-later; read the code, or find someone who did
 - **Free forever** — privacy is the default, not a subscription
 - **Spaces, not feeds** — small circles of real people instead of an algorithmic firehose
 - **Self-hostable** — your data lives where you say
@@ -40,6 +40,15 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
+
+## Licence
+
+This showcase site's source is licensed under
+[FSL-1.1-Apache-2.0](LICENSE). The shipping social network,
+[ppipac](https://github.com/clipspace/ppipac), is also source-available under
+FSL-1.1-Apache-2.0 except its WhatsApp bridge, which stays AGPL-3.0-or-later
+because of GPL-3.0 dependencies. See ppipac's `LICENSE` and
+`docs/legal/FSL.md` for details; it is not OSI open source.
 
 ## Contact
 

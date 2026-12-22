@@ -18,7 +18,7 @@ const instrument = Instrument_Sans({
 
 const TITLE = "ClipSpace – your space, your people, your keys";
 const DESCRIPTION =
-  "ClipSpace is a free, open-source, self-hosted social network. The beta ships as ppipac: encrypted at rest, with end-to-end encryption planned. No ads, no tracking, no big tech. Held together by a paperclip.";
+  "ClipSpace is a free, source-available, self-hosted social network. The beta ships as ppipac: encrypted at rest, with end-to-end encryption planned. No ads, no tracking, no big tech. Held together by a paperclip.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://clipspace.djt-group.com"),
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   // big-network default. Ignored by Google, still read by some others.
   keywords: [
     "encrypted social network",
-    "open source social network",
+    "source-available social network",
     "encryption at rest",
     "self-hosted chat",
     "privacy",
