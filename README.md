@@ -2,17 +2,18 @@
 
 **Your space. Your people. Your keys.**
 
-Clipspace is a free, open-source, end-to-end encrypted social network that
-belongs to the people on it. No ads, no tracking, no big tech — held together
-by a paperclip, not a corporation.
+Clipspace is a free, open-source, self-hosted social network that belongs to
+the people on it. No ads, no tracking, no big tech — held together by a
+paperclip, not a corporation.
 
 This repository holds the **showcase website**, live at
-[clipspace.djt-group.com](https://clipspace.djt-group.com). The network
-itself is a work in progress — star the repo to follow the build.
+[clipspace.djt-group.com](https://clipspace.djt-group.com). The network itself
+ships as the [ppipac](https://github.com/clipspace/ppipac) beta — star that
+repo to follow the build.
 
 ## What clipspace stands for
 
-- **End-to-end encrypted** — everything is encrypted on your device; your keys never leave your pocket
+- **Encrypted at rest** — storage is encrypted with a key derived from your password; end-to-end encryption between people is the goal, not shipped
 - **100% open source** — clients, server, crypto; read the code, or find someone who did
 - **Free forever** — privacy is the default, not a subscription
 - **Spaces, not feeds** — small circles of real people instead of an algorithmic firehose

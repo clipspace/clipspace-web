@@ -188,6 +188,37 @@ function Clipping({
   );
 }
 
+/* One row in the build list. Real files, real links — nothing here is a
+   placeholder while the beta is public. */
+function BuildLink({
+  href,
+  label,
+  note,
+}: {
+  href: string;
+  label: string;
+  note: string;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex items-start justify-between gap-4 rounded-lg border border-line bg-bg px-4 py-3.5 transition-colors hover:border-brass/40"
+    >
+      <span className="min-w-0">
+        <span className="font-display block text-sm font-bold text-cream transition-colors group-hover:text-brass">
+          {label}
+        </span>
+        <span className="mt-0.5 block text-xs leading-relaxed text-muted">
+          {note}
+        </span>
+      </span>
+      <span aria-hidden className="text-brass">↗</span>
+    </a>
+  );
+}
+
 /* ---------- page ---------- */
 
 export default function Home() {
@@ -203,10 +234,11 @@ export default function Home() {
       {/* nav */}
       <header className="mx-auto flex content-col items-center justify-between px-6 py-5">
         <Logo size={34} textClass="text-xl" />
-        <nav className="hidden items-center gap-8 text-sm text-muted sm:flex">
+        <nav className="hidden items-center gap-6 text-sm text-muted md:flex lg:gap-8">
           <a href="#features" className="transition-colors hover:text-cream">Features</a>
           <a href="#why" className="transition-colors hover:text-cream">Why</a>
           <a href="#opensource" className="transition-colors hover:text-cream">Open source</a>
+          <a href="#builds" className="transition-colors hover:text-cream">Builds</a>
           <a href="#feedback" className="transition-colors hover:text-cream">Feedback</a>
           <a
             href="https://www.npmjs.com/package/clip-pal"
@@ -233,7 +265,7 @@ export default function Home() {
         <div className="mx-auto grid content-col items-center gap-14 px-6 pb-24 pt-14 md:grid-cols-2 md:pt-20">
           <div data-reveal className="min-w-0">
             <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-brass">
-              work in progress, coming soon
+              open beta · shipping as ppipac
             </p>
             <h1 className="font-display mt-6 text-5xl font-bold leading-[1.05] md:text-6xl">
               Your space.
@@ -244,16 +276,24 @@ export default function Home() {
             </h1>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
               ClipSpace is a social network that belongs to the people on it.
-              Everything is encrypted end to end, the code is public, and it
-              costs nothing. We couldn&apos;t read your messages if we tried,
-              which is exactly the point.
+              The first build ships as{" "}
+              <a
+                href="https://github.com/clipspace/ppipac"
+                rel="noopener noreferrer"
+                className="text-cream underline decoration-brass/50 underline-offset-4 hover:text-brass"
+              >
+                ppipac
+              </a>
+              : free, open source, self-hosted, and encrypted at rest with a
+              key derived from your password. End-to-end encryption between
+              people is planned, not shipped.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <a
-                href="#opensource"
+                href="#builds"
                 className="font-display rounded-full bg-brass px-6 py-3 font-bold text-bg transition-colors hover:bg-brass-soft"
               >
-                Follow the build
+                Get the beta
               </a>
               <a
                 href="#features"
@@ -281,11 +321,11 @@ export default function Home() {
                   </div>
                   <div>
                     <p className="font-display text-sm font-bold">bro</p>
-                    <p className="text-xs text-muted">online · encrypted</p>
+                    <p className="text-xs text-muted">online · encrypted at rest</p>
                   </div>
                 </div>
                 <span className="rounded-full border border-brass/40 px-2.5 py-1 text-xs font-medium text-brass">
-                  e2ee
+                  ppipac beta
                 </span>
               </div>
               <ChatDemo />
@@ -304,9 +344,10 @@ export default function Home() {
           </span>
         </h2>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-reveal-stagger>
-          <Feature icon="lock" title="End-to-end encrypted" say="encrypted on your phone. not even i can read it. i checked." emote="key">
-            Every message, post and photo is encrypted on your device. Your keys
-            never leave your pocket, so nobody in between can read a thing.
+          <Feature icon="lock" title="Encrypted at rest" say="encrypted at rest. e2ee is the goal, not the claim. i don't lie about locks." emote="key">
+            Your vault is encrypted with a key derived from your password. The
+            server can read messages while the vault is unlocked; end-to-end
+            encryption between people is planned, not shipped.
           </Feature>
           <Feature icon="code" title="100% open source" say="every line is public. even the embarrassing ones." emote="unbend">
             All of it: clients, server, crypto. You don&apos;t have to trust
@@ -316,9 +357,10 @@ export default function Home() {
             No ads, no premium tiers for privacy, no selling your attention.
             Privacy is the default, not a subscription.
           </Feature>
-          <Feature icon="spaces" title="Spaces, not feeds" say="small rooms, real people. no firehose." emote="heart">
-            Small circles of real people instead of an algorithmic firehose.
-            You choose who&apos;s in your space and what you see.
+          <Feature icon="spaces" title="Spaces &amp; a lobby" say="one lobby, everyone on the box. and 1:1 by username." emote="heart">
+            Small circles of real people instead of an algorithmic firehose. The
+            shipping build has a server-local ppipac lobby, and you can open a
+            private 1:1 room with anyone by username.
           </Feature>
           <Feature icon="home" title="Self-hostable" say="run it on your own box. i'll move in." emote="hop">
             Run your own server for your friends, family or community, or
@@ -404,21 +446,29 @@ export default function Home() {
               Built in the open.
             </h2>
             <p className="mt-5 leading-relaxed text-muted">
-              ClipSpace is being built right now, in public, on GitHub.
-              It&apos;s not ready yet. Star the repo to follow along, open
-              issues, send patches, or just watch us bend the wire into
-              shape.
+              ClipSpace is the public promise. The build that ships it,{" "}
+              <a
+                href="https://github.com/clipspace/ppipac"
+                rel="noopener noreferrer"
+                className="text-cream underline decoration-brass/50 underline-offset-4 hover:text-brass"
+              >
+                ppipac
+              </a>
+              , is developed in the open too: a Rust server, Next.js web app,
+              iced desktop client, Android app, an early iOS client and bridges
+              for eight networks, all under AGPL-3.0. Read the code, open issues,
+              send patches, or fork it and make it yours.
             </p>
             <a
-              href="https://github.com/clipspace/clipspace-web"
+              href="https://github.com/clipspace/ppipac"
               className="font-display mt-8 inline-block rounded-full border border-line px-6 py-3 font-bold transition-colors hover:border-brass hover:text-brass"
               data-pal-say="stars keep the lights on. metaphorically. we have no lights."
               data-pal-emote="bow"
             >
-              Star on GitHub ↗
+              Star ppipac on GitHub ↗
             </a>
-            {/* the mascot is a package of his own — the first thing from
-                this project anyone can actually install */}
+            {/* the mascot is a package of his own — still the friendliest
+                thing from this project to put on your site */}
             <div
               className="mt-10 rounded-xl border border-line bg-surface p-5"
               data-pal-say="that's me. i'm on npm. very portable, very bendy."
@@ -429,8 +479,10 @@ export default function Home() {
               </p>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 The paperclip walking around this page is an open-source React
-                component. Drop him on your own site — every emote, the
-                speech bubble, the scroll-along walk.
+                component. He&apos;s not the only thing you can install from
+                this project anymore — but he&apos;s the friendliest. Drop him
+                on your own site: every emote, the speech bubble, the
+                scroll-along walk.
               </p>
               <p className="mt-3 font-mono text-sm">
                 <span className="text-brass">$</span> npm i clip-pal
@@ -459,71 +511,272 @@ export default function Home() {
             id="pal-open-anchor"
             className="rounded-xl border border-line bg-surface p-6 font-mono text-sm leading-relaxed"
             data-reveal
-            data-pal-say="make freedom. best makefile target ever written."
+            data-pal-say="cargo and npm. odd couple. works, though."
             data-pal-emote="spin"
           >
-            <p className="text-muted"># coming soon</p>
+            <p className="text-muted"># the build that ships today</p>
             <p className="mt-2">
               <span className="text-brass">$</span> git clone
-              github.com/clipspace/clipspace
+              github.com/clipspace/ppipac
             </p>
             <p>
-              <span className="text-brass">$</span> cd clipspace
+              <span className="text-brass">$</span> cd ppipac
             </p>
             <p>
-              <span className="text-brass">$</span> make freedom
+              <span className="text-brass">$</span> npm install &amp;&amp; npm run
+              build
+            </p>
+            <p>
+              <span className="text-brass">$</span> cargo run -p ppipac-server
             </p>
             <p className="mt-2 text-muted">
-              generating your keys… done.
+              # first run asks for a domain, an owner
               <br />
-              welcome to your space. 🖇️
+              # and a user limit. then you&apos;re up. 🖇️
+            </p>
+            <p className="mt-3 text-xs">
+              <a
+                href="https://github.com/clipspace/ppipac/blob/beta/docs/API.md"
+                rel="noopener noreferrer"
+                className="text-brass hover:underline"
+              >
+                API &amp; self-hosting docs ↗
+              </a>
             </p>
           </div>
         </div>
       </section>
 
+      {/* builds & updates — the honest bridge from the promise to the
+          installable beta */}
+      <section id="builds" className="border-t border-line bg-surface">
+        <div className="mx-auto content-col px-6 py-20">
+          <div className="grid gap-12 md:grid-cols-[1.1fr_1fr] md:items-start">
+            <div data-reveal>
+              <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-brass">
+                ppipac open beta · AGPL-3.0
+              </p>
+              <h2 className="font-display mt-4 text-3xl font-bold md:text-4xl">
+                <span id="pal-builds-anchor">Get the beta.</span>
+              </h2>
+              <p className="mt-5 max-w-xl leading-relaxed text-muted">
+                ClipSpace is the promise; ppipac is what you can install
+                today. One self-hosted Rust server; web, desktop, Android and
+                an early iOS client; and bridges to WhatsApp, Telegram,
+                Discord, Slack, Matrix, Instagram and Facebook, plus SMS
+                through an Android phone. No ads, no tracking, no phone number
+                required.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-4">
+                <a
+                  href="https://ppipac.solta.tech/downloads/ppipac-mobile-latest.apk"
+                  className="font-display rounded-full bg-brass px-6 py-3 font-bold text-bg transition-colors hover:bg-brass-soft"
+                  data-pal-say="android first. download me a phone to put it on."
+                  data-pal-emote="hop"
+                >
+                  Download for Android
+                </a>
+                <a
+                  href="https://ppipac.solta.tech"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-display rounded-full border border-line px-6 py-3 font-bold text-cream transition-colors hover:border-brass hover:text-brass"
+                >
+                  Open the web app ↗
+                </a>
+              </div>
+
+              <p className="mt-4 text-sm leading-relaxed text-muted">
+                Install the APK once — the Android app checks the update
+                manifest and updates itself from then on.
+              </p>
+
+              <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                <BuildLink
+                  href="https://ppipac.solta.tech/downloads/latest.json"
+                  label="Update manifest"
+                  note="latest.json — what the Android app polls"
+                />
+                <BuildLink
+                  href="https://github.com/clipspace/ppipac/releases"
+                  label="GitHub releases"
+                  note="Versioned builds and notes"
+                />
+                <BuildLink
+                  href="https://github.com/clipspace/ppipac"
+                  label="Source code"
+                  note="Server, clients and bridges"
+                />
+                <BuildLink
+                  href="https://github.com/clipspace/ppipac/blob/beta/docs/API.md"
+                  label="API & self-hosting docs"
+                  note="Run it on your own hardware"
+                />
+              </div>
+
+              <p className="mt-8 max-w-xl text-xs leading-relaxed text-muted">
+                Beta network note: the current host is reachable over IPv6 from
+                outside; IPv4 is behind CGNAT. On an IPv4-only connection the
+                web app and APK links may not load.
+              </p>
+            </div>
+
+            <div
+              className="rounded-xl border border-line bg-bg p-6 font-mono text-sm leading-relaxed"
+              data-reveal
+              data-pal-say="one server, eight networks, one inbox. i counted."
+              data-pal-emote="look"
+            >
+              <p className="text-muted"># ppipac --version</p>
+              <p className="mt-1 text-cream">beta (rolling)</p>
+              <p className="mt-4 text-muted"># one server, every client</p>
+              <p>server&nbsp;&nbsp; rust · axum · sqlite</p>
+              <p>web&nbsp;&nbsp;&nbsp;&nbsp; next.js</p>
+              <p>android expo · self-update</p>
+              <p>desktop iced · no webview</p>
+              <p>ios&nbsp;&nbsp;&nbsp;&nbsp; swiftui · early</p>
+              <p className="mt-4 text-muted"># the local room</p>
+              <p>ppipac lobby — everyone on</p>
+              <p>the instance, no bridge needed</p>
+              <p className="mt-4 text-muted"># at rest</p>
+              <p>vault key derived from your</p>
+              <p>password. e2ee is the goal.</p>
+              <p className="mt-4 text-muted"># licence</p>
+              <p className="text-brass">AGPL-3.0-or-later</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* what's new */}
-      <section id="news" className="border-t border-line bg-surface">
+      <section id="news" className="bg-surface">
         <div className="mx-auto content-col px-6 py-20">
           <h2 className="font-display text-3xl font-bold md:text-4xl" data-reveal>
-            <span id="pal-news-anchor">What&apos;s new?</span>
+            <span id="pal-news-anchor">What&apos;s shipping?</span>
           </h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-muted" data-reveal>
+            The status of the build behind the promise — no roadmap dressed up
+            as a release.
+          </p>
           <div className="mt-10 grid gap-5 md:grid-cols-2" data-reveal-stagger>
             <div
               className="rounded-xl border border-line bg-bg p-6"
-              data-pal-say="android first. it's where the wire's being bent right now."
-              data-pal-emote="hop"
+              data-pal-say="most of this is out. i checked the manifest myself."
+              data-pal-emote="nod"
             >
-              <span className="rounded-full border border-brass/40 px-2.5 py-1 text-xs font-medium text-brass">
-                in progress
+              <span className="rounded-full border border-brass/40 bg-brass/10 px-2.5 py-1 text-xs font-medium text-brass">
+                shipping now · beta
               </span>
               <h3 className="font-display mt-4 text-lg font-bold">
-                First version for Android
+                What&apos;s already out
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                The first ClipSpace app is being built for Android right now,
-                and we&apos;re working toward going public with the first
-                version of the server alongside it.
-              </p>
+              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-muted">
+                <li className="flex gap-2.5">
+                  <span aria-hidden className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-brass" />
+                  <span>
+                    <strong className="font-medium text-cream">Rust server</strong>{" "}
+                    — Axum + SQLite, encrypted per-user storage, bridges and
+                    the SMS gateway.
+                  </span>
+                </li>
+                <li className="flex gap-2.5">
+                  <span aria-hidden className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-brass" />
+                  <span>
+                    <strong className="font-medium text-cream">Web, desktop and Android</strong>{" "}
+                    — Next.js, pure-Rust iced, and Expo with self-update. An
+                    early iOS build lives in the repo without a release.
+                  </span>
+                </li>
+                <li className="flex gap-2.5">
+                  <span aria-hidden className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-brass" />
+                  <span>
+                    <strong className="font-medium text-cream">Eight networks</strong>{" "}
+                    — WhatsApp, Telegram, Discord, Slack, Matrix, Instagram,
+                    Facebook, and SMS through an Android phone (text only).
+                  </span>
+                </li>
+                <li className="flex gap-2.5">
+                  <span aria-hidden className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-brass" />
+                  <span>
+                    <strong className="font-medium text-cream">You, not a bot</strong>{" "}
+                    — sign in with your own account on Telegram, Discord,
+                    Slack, Matrix and Instagram, or connect a bot instead.
+                  </span>
+                </li>
+                <li className="flex gap-2.5">
+                  <span aria-hidden className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-brass" />
+                  <span>
+                    <strong className="font-medium text-cream">ppipac lobby and 1:1 rooms</strong>{" "}
+                    — the shared lobby is text-only; private rooms open by
+                    username and carry media and typing.
+                  </span>
+                </li>
+                <li className="flex gap-2.5">
+                  <span aria-hidden className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-brass" />
+                  <span>
+                    <strong className="font-medium text-cream">Messenger basics</strong>{" "}
+                    — polls, threads, mentions, labels, reactions, search,
+                    scheduled messages, reminders and rules.
+                  </span>
+                </li>
+                <li className="flex gap-2.5">
+                  <span aria-hidden className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-brass" />
+                  <span>
+                    <strong className="font-medium text-cream">Profiles and photos</strong>{" "}
+                    — avatars, profile pictures, and initials when there is no
+                    photo.
+                  </span>
+                </li>
+              </ul>
             </div>
             <div
               className="rounded-xl border border-line bg-bg p-6"
               data-pal-say="the rest comes later. one thing at a time, we're a small wire."
-              data-pal-emote="nod"
+              data-pal-emote="look"
             >
               <span className="rounded-full border border-line px-2.5 py-1 text-xs font-medium text-muted">
-                planned
+                in progress
               </span>
               <h3 className="font-display mt-4 text-lg font-bold">
-                iOS, web &amp; desktop
+                What&apos;s next
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                A version for Apple devices will be released sometime in the
-                future, along with a web version and desktop apps for Windows
-                and Linux. But right now, Android is the one on its way.
+              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-muted">
+                <li className="flex gap-2.5">
+                  <span aria-hidden className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full border border-muted" />
+                  <span>
+                    <strong className="font-medium text-cream">iOS client</strong>{" "}
+                    — an early build in the repo, not released yet.
+                  </span>
+                </li>
+                <li className="flex gap-2.5">
+                  <span aria-hidden className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full border border-muted" />
+                  <span>
+                    <strong className="font-medium text-cream">Attachments in the lobby</strong>{" "}
+                    — the shared lobby is text-only; 1:1 rooms carry media.
+                  </span>
+                </li>
+                <li className="flex gap-2.5">
+                  <span aria-hidden className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full border border-muted" />
+                  <span>
+                    <strong className="font-medium text-cream">End-to-end encryption</strong>{" "}
+                    — between people, not just at rest.
+                  </span>
+                </li>
+              </ul>
+              <p className="mt-5 border-l-2 border-brass/50 pl-4 text-xs leading-relaxed text-muted">
+                <strong className="font-medium text-brass">The goal:</strong>{" "}
+                end-to-end encryption between people, so not even the server
+                operator can read your messages. It is not shipped, and we
+                won&apos;t call it shipped until it is.
               </p>
             </div>
           </div>
+          <p className="mt-8 max-w-2xl text-xs leading-relaxed text-muted">
+            Beta network note: the current host is reachable over IPv6 from
+            outside; IPv4 is behind CGNAT. That is a hosting limit, not a
+            design choice.
+          </p>
         </div>
       </section>
 

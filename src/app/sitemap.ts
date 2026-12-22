@@ -5,7 +5,7 @@ const SITE = "https://clipspace.djt-group.com";
 // Bump when the page's content actually changes. Deliberately not `new Date()`:
 // that is evaluated per request, so every crawl would report the page as
 // modified seconds ago and the signal stops meaning anything.
-const HOME_UPDATED = "2026-08-07";
+const HOME_UPDATED = "2026-12-22";
 const PRIVACY_UPDATED = "2026-07-23";
 
 export default function sitemap(): MetadataRoute.Sitemap {

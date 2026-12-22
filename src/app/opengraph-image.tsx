@@ -7,7 +7,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "ClipSpace – a free, open-source, end-to-end encrypted social network";
+  "ClipSpace – a free, open-source, self-hosted social network";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -70,7 +70,7 @@ export default function Image() {
             color: MUTED,
           }}
         >
-          Free · open source · end-to-end encrypted · no ads, no tracking
+          Free · open source · encrypted at rest · no ads, no tracking
         </div>
 
         <div

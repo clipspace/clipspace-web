@@ -65,7 +65,7 @@ function shell(inner: string): string {
       ${inner}
     </td></tr>
     <tr><td style="padding:16px 6px 0;font-family:${SANS};font-size:12px;line-height:18px;color:${MUTED};">
-      <a href="${SITE}" style="color:${BRASS_INK};text-decoration:none;">clipspace.djt-group.com</a> &middot; free &middot; open source &middot; end-to-end encrypted &middot; held together by a paperclip, not a corporation
+      <a href="${SITE}" style="color:${BRASS_INK};text-decoration:none;">clipspace.djt-group.com</a> &middot; free &middot; open source &middot; encrypted at rest &middot; held together by a paperclip, not a corporation
     </td></tr>
   </table>
 </td></tr>
