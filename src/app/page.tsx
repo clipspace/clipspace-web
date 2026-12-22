@@ -9,6 +9,7 @@ import { PalCompanion, ScrollPal } from "clip-pal";
 import { PAL_LINES, WATCH_LINES } from "@/lib/pal-lines";
 import { IDLE_LINES, STOPS } from "@/lib/pal-stops";
 import FeedbackForm from "@/components/FeedbackForm";
+import InstallCommand from "@/components/InstallCommand";
 import { structuredData } from "@/lib/structured-data";
 
 // The same page is reachable on several hosts (the custom domain plus the
@@ -569,6 +570,8 @@ export default function Home() {
                 through an Android phone. No ads, no tracking, no phone number
                 required.
               </p>
+
+              <InstallCommand />
 
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
